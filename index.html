@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poster Keychain Mochi v2.0 (1-4)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet" crossorigin="anonymous">
+<style>
+:root{--cream:#FAF3E0;--blue:#BCE8FC;--navy:#0B3954;--dark:#184E77;--white:#FFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',Arial,sans-serif;background:#e6e1d3;color:var(--navy);padding:16px 8px}
+.toolbar{text-align:center;margin-bottom:16px}
+.toolbar button{background:var(--navy);color:var(--white);border:0;padding:12px 24px;border-radius:99px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.toolbar button{margin:0 4px}
+.toolbar p{font-size:12px;color:#333;margin-top:8px}
+.poster{--fs:14px;width:210mm;height:297mm;margin:0 auto 20px;padding:9mm;background:var(--cream);font-size:var(--fs);line-height:1.4;display:flex;flex-direction:column;gap:.6em;border-radius:14px;box-shadow:0 10px 28px rgba(11,57,84,.16);overflow:hidden;break-after:page}
+.poster:last-child{break-after:auto}
+.poster>div:first-child{flex:1;min-height:0;display:flex;flex-direction:column;gap:.65em}
+.poster>div:first-child>*{flex:1 0 auto}
+.poster>div:first-child>.header,.poster>div:first-child>.bar-top{flex-grow:0}
+.header{background:var(--navy);color:var(--white);text-align:center;border-radius:16px;padding:.8em 1em}
+.badge{display:inline-block;background:var(--blue);color:var(--navy);font-size:.8em;font-weight:800;padding:.15em .9em;border-radius:99px}
+.header h1{font-size:2em;font-weight:800;line-height:1.2;margin-top:.15em}
+.header h2{font-size:.95em;font-weight:400;color:var(--blue)}
+.card{background:var(--blue);border-radius:14px;padding:.7em .85em;display:flex;flex-direction:column;justify-content:space-evenly;gap:.4em}
+.card h3{font-size:1.1em;font-weight:800;line-height:1.25;padding-bottom:.25em;border-bottom:1.5px solid rgba(24,78,119,.3)}
+.card>ul,.card>ol{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+ul,ol{padding-left:1.15em}
+li{margin-bottom:.2em}
+li::marker{color:var(--dark);font-weight:800}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.65em}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}
+.mini-box,.flow,.menu-item{background:var(--white);border-radius:12px}
+.mini-box{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:.5em;font-weight:800}
+.mini-box span{font-weight:400;font-size:.85em;color:var(--dark)}
+.flow{padding:.6em;text-align:center;font-weight:600;line-height:1.6}
+code{background:var(--white);border-radius:4px;padding:0 .25em}
+.bar-top{display:flex;justify-content:space-between;background:var(--dark);color:var(--white);border-radius:99px;padding:.35em 1.1em;font-weight:600}
+.menu-tree{display:flex;flex-direction:column;gap:.55em}
+.menu-item{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:.6em .9em;border-left:6px solid var(--dark)}
+.menu-title{font-weight:800;font-size:1.08em}
+.sub{color:#08304a}
+.footer{display:flex;justify-content:space-between;border-top:2px solid var(--dark);padding-top:.45em;font-size:.8em;font-weight:800;color:var(--dark)}
+@page{size:A4;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--white);padding:0}
+.toolbar{display:none}
+.poster{margin:0;border-radius:0;box-shadow:none;zoom:1!important}
+}
+
+/* Liquid glass */
+.poster{background:radial-gradient(circle at 8% 6%,#BCE8FC 0,transparent 38%),radial-gradient(circle at 95% 34%,rgba(24,78,119,.38) 0,transparent 34%),radial-gradient(circle at 4% 68%,rgba(24,78,119,.28) 0,transparent 32%),radial-gradient(circle at 90% 94%,#BCE8FC 0,transparent 42%),#FAF3E0}
+.card,.mini-box,.flow,.menu-item,.header,.bar-top,.toolbar button{border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 2px rgba(255,255,255,.35),0 6px 18px rgba(11,57,84,.14)}
+.card{background:linear-gradient(135deg,rgba(188,232,252,.75),rgba(188,232,252,.38));border-radius:20px}
+.mini-box,.flow,.menu-item{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.42));border-radius:16px}
+.menu-item{border-left:6px solid var(--dark)}
+.header{background:linear-gradient(135deg,rgba(11,57,84,.94),rgba(24,78,119,.82));border-radius:22px;border-color:rgba(255,255,255,.4)}
+.bar-top,.toolbar button{background:rgba(24,78,119,.85)}
+@media print{.card,.mini-box,.flow,.menu-item,.header,.bar-top{box-shadow:inset 0 1px 1px rgba(255,255,255,.9)}}
+.footer{position:relative;z-index:1}
+.toolbar div{margin-top:10px;font-size:14px}
+.toolbar select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--dark)}
+.bingkai{margin:0 auto 20px;overflow:hidden}
+.bingkai>.poster{margin:0;transform-origin:0 0}
+.footer{flex-shrink:0}
+/* animasi: hanya di layar, tidak ikut tersimpan di gambar */
+@media screen and (prefers-reduced-motion:no-preference){
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 25% 30%,rgba(188,232,252,.9),transparent 30%),radial-gradient(circle at 75% 70%,rgba(24,78,119,.25),transparent 30%);animation:apung 12s ease-in-out infinite alternate}
+.masuk .header,.masuk .card,.masuk .mini-box,.masuk .menu-item,.masuk .bar-top{animation:naik .6s cubic-bezier(.2,.8,.2,1) backwards}
+.masuk .card,.masuk .bar-top{animation-delay:.12s}
+.masuk .mini-box,.masuk .card~.card,.masuk .grid-2~.grid-2 .card{animation-delay:.25s}
+.masuk .menu-item:nth-child(2n){animation-delay:.15s}
+.toolbar button{transition:translate .2s,box-shadow .2s}
+.toolbar button:hover{translate:0 -3px;box-shadow:0 8px 18px rgba(11,57,84,.3)}
+.toolbar button:active{translate:0 1px}
+}
+@keyframes apung{to{transform:translate(6%,-5%) scale(1.12)}}
+@keyframes naik{from{opacity:0;translate:0 24px}}
+</style>
+</head>
+<body>
+
+
+
+<!-- ================= POSTER 1 ================= -->
+<div class="poster">
+  <div>
+    <div class="header">
+      <div class="badge">POSTER 1 — TENTANG ALAT</div>
+      <h1>KEYCHAIN MOCHI v2.0</h1>
+      <h2>Gantungan Kunci Pintar Interaktif Berbasis ESP32-C3</h2>
+    </div>
+
+    <div class="card">
+      <h3>Deskripsi Singkat</h3>
+      <p>
+        Keychain Mochi v2.0 adalah pengembangan versi kedua dari proyek Mochi berukuran mungil
+        (<i>pocket / keychain size</i>). Berbeda dari v1.0 yang tergabung dengan sistem absensi RFID,
+        v2.0 berdiri sendiri khusus menampilkan ekspresi, teks, animasi, jam digital WITA, QR Code,
+        serta kontrol lokal dan remote web.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Komponen Utama</h3>
+        <ul>
+          <li><b>Mikrokontroler:</b> ESP32-C3 Super Mini (WiFi + BLE)</li>
+          <li><b>Layar:</b> OLED 1.3" 128×64 (I2C, SSD1306)</li>
+          <li><b>Daya:</b> LiPo 803035 + TP4056 (proteksi DW01) + Dioda 1N5819 + Saklar Geser</li>
+          <li><b>Kontrol Fisik:</b> 3× Sensor Sentuh TTP223 (Kiri, Atas, Kanan)</li>
+          <li><b>Sensor Baterai:</b> 2× Resistor 100KΩ (pembagi tegangan ADC)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Fitur Unggulan</h3>
+        <ul>
+          <li>Ekspresi Mata Animasi (Mochi & RoboEyes)</li>
+          <li>Jam Digital WITA (sinkron NTP otomatis)</li>
+          <li>5 Slot Teks Kustom (isi via web, efek & kecepatan di lokal)</li>
+          <li>Animasi Gambar: Diam, Berkedip, Sapuan, Memantul</li>
+          <li>Meme Bergantian & Matrix Rain</li>
+          <li>QR Code Statis: Absensi Sekolah & Sosmed (TikTok/IG)</li>
+          <li>Menu <i>Tentang Mochi</i> (Identitas Pembuat)</li>
+          <li>Monitoring Baterai Real-Time 1%–100%</li>
+          <li>Remote Web (192.168.4.1) + Navigasi 3 Sensor</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="mini-box">ESP32-C3<span>Otak + WiFi + BLE</span></div>
+      <div class="mini-box">OLED 1.3"<span>128×64 SSD1306</span></div>
+      <div class="mini-box">3× TTP223<span>Kiri • Atas • Kanan</span></div>
+      <div class="mini-box">LiPo 803035<span>Daya Pocket</span></div>
+      <div class="mini-box">TP4056<span>Charger + Proteksi</span></div>
+      <div class="mini-box">100K+100K<span>Sensor Baterai</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KEYCHAIN MOCHI v2.0</span>
+    <span>POSTER 1 — TENTANG ALAT</span>
+  </div>
+</div>
+
+<!-- ================= POSTER 2 ================= -->
+<div class="poster">
+  <div>
+    <div class="header">
+      <div class="badge">POSTER 2 — CARA KERJA ALAT</div>
+      <h1>CARA KERJA SISTEM</h1>
+      <h2>Daya, Sensor Baterai, WiFi, dan Navigasi Lokal</h2>
+    </div>
+
+    <div class="card">
+      <h3>A. Sistem Daya & Pengisian</h3>
+      <div class="flow">
+        Baterai 3.7V (Merah/Hitam) ➡️ TP4056 <b>B+ / B−</b><br>
+        TP4056 <b>OUT+</b> ➡️ Saklar Geser ➡️ Dioda 1N5819 ➡️ Pin <b>5V</b> ESP32-C3<br>
+        TP4056 <b>OUT−</b> ➡️ <b>GND</b> ESP32-C3 & OLED
+      </div>
+      <ul>
+        <li>Kabel ke-3 baterai (putih/kuning) <b>diisolasi</b>, tidak dipakai.</li>
+        <li>Charging via USB TP4056 dilindungi DW01 (anti overcharge / over-discharge).</li>
+        <li><b>Aturan Aman:</b> Geser saklar ke <b>OFF</b> saat upload kode lewat USB ESP32-C3 agar arus tidak balik ke baterai.</li>
+      </ul>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>B. Sensor Baterai Real-Time 1–100%</h3>
+        <ul>
+          <li>2× Resistor 100KΩ membagi tegangan baterai (4.2V ➡️ ±2.1V) ke pin ADC ESP32-C3.</li>
+          <li>Dibaca dengan <code>analogReadMilliVolts()</code> + rata-rata + smoothing + kurva LiPo.</li>
+          <li>Menghasilkan angka bulat stabil <b>1%–100%</b> (bukan timer hitung mundur).</li>
+          <li>Saat kabel cas dicolok, sinyal <b>CHRG/STDBY</b> TP4056 memicu layar otomatis masuk <b>Mode Battery</b>.</li>
+          <li>Cabut cas ➡️ kembali ke tampilan terakhir sebelum dicas.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>C. WiFi, Jam WITA & Hemat Daya</h3>
+        <ul>
+          <li>Saat menyala: AP <b>irisPixel</b> + STA internet aktif untuk sinkron jam WITA.</li>
+          <li>Setelah jam WITA sinkron ➡️ <b>WiFi STA otomatis dimatikan</b> (RTC internal tetap jalan).</li>
+          <li>WiFi AP bertahan <b>1 menit</b> jika tidak ada HP terhubung; jika ada HP ➡️ tetap nyala.</li>
+          <li>Jika HP terputus ➡️ tunggu 1 menit ➡️ WiFi mati otomatis.</li>
+          <li>Saat WiFi mati ➡️ <b>tampilan OLED terakhir tetap bertahan</b>.</li>
+          <li>Saat saklar OFF ➡️ alat reset mulai dari awal (Logo ➡️ <i>Mochi Tidur</i>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>D. Sensor Sentuh TTP223</h3>
+        <ul>
+          <li><b>Kiri:</b> Kembali / Kurangi (−)</li>
+          <li><b>Atas:</b> OK / Pilih (Tekan Lama = masuk Menu Lokal)</li>
+          <li><b>Kanan:</b> Selanjutnya / Tambah (+)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>E. Bar Atas Khusus Menu Lokal</h3>
+        <ul>
+          <li>Pojok Kiri Atas: Jam (<code>HH:MM</code>; jika gagal sinkron tampil <code>...</code>).</li>
+          <li>Pojok Kanan Atas: Persentase baterai teks saja (<code>92%</code>).</li>
+          <li>Saat konten ditampilkan (ekspresi, teks, gambar, QR, battery) ➡️ bar atas hilang (<b>Fullscreen</b>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KEYCHAIN MOCHI v2.0</span>
+    <span>POSTER 2 — CARA KERJA ALAT</span>
+  </div>
+</div>
+
+<!-- ================= POSTER 3 ================= -->
+<div class="poster">
+  <div>
+    <div class="header">
+      <div class="badge">POSTER 3 — CARA MENGGUNAKAN ALAT</div>
+      <h1>PANDUAN PENGGUNAAN</h1>
+      <h2>Operasional Harian, Remote Web, dan Mode Lokal Tanpa Remote</h2>
+    </div>
+
+    <div class="card">
+      <h3>A. Menyalakan & Mematikan</h3>
+      <ol>
+        <li>Geser saklar daya ke <b>ON</b>.</li>
+        <li>Muncul animasi <b>Logo</b>, lalu masuk tampilan awal <b>Mochi Tidur</b>.</li>
+        <li>Geser saklar ke <b>OFF</b> untuk mematikan total (saat dinyalakan lagi akan reset ke awal).</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>B. Menggunakan Remote Web (dari HP)</h3>
+      <ol>
+        <li>Sambungkan HP ke WiFi <b>irisPixel</b> (Password: <b>22334477</b>).</li>
+        <li>Buka browser ke alamat <b>192.168.4.1</b>.</li>
+        <li>Fitur yang bisa dilakukan di Web:
+          <ul>
+            <li>Pilih ekspresi mata (langsung tampil saat ditekan, tanpa tombol Tampilkan Mata).</li>
+            <li>Atur <b>5 Slot Teks</b> (Teks 1–Teks 5): pilih 1/2/4 baris, isi teks, tekan <b>Simpan Teks</b> atau ikon <b>Tempat Sampah</b> untuk hapus. (Efek & kecepatan diatur di lokal).</li>
+            <li>Pilih <b>Animasi Gambar</b> dan versi warna Putih / Hitam.</li>
+            <li>Gunakan <b>Mode Menggambar</b> (khusus web).</li>
+            <li>Melihat persentase baterai real-time.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>C. Menggunakan Tanpa Remote (Mode Lokal)</h3>
+      <ol>
+        <li>Saat alat menyala, <b>tekan lama Sensor Atas</b> untuk masuk Menu Lokal.</li>
+        <li>Navigasi menggunakan 3 sensor:
+          <ul>
+            <li><b>Kiri:</b> Kembali / Kurangi</li>
+            <li><b>Kanan:</b> Lanjut / Tambah</li>
+            <li><b>Atas (tekan sekali):</b> OK / Pilih</li>
+          </ul>
+        </li>
+        <li>Jika keluar menu tanpa memilih tampilan baru ➡️ kembali ke <b>tampilan terakhir</b>.</li>
+        <li>Menampilkan Slot Teks: <b>Tampilkan Teks</b> ➡️ pilih Teks 1–5 ➡️ atur Efek Teks & Kecepatan Teks ➡️ tekan Atas (OK).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KEYCHAIN MOCHI v2.0</span>
+    <span>POSTER 3 — CARA MENGGUNAKAN ALAT</span>
+  </div>
+</div>
+
+<!-- ================= POSTER 4 ================= -->
+<div class="poster">
+  <div>
+    <div class="header">
+      <div class="badge">POSTER 4 — STRUKTUR MENU LOKAL</div>
+      <h1>STRUKTUR MENU LOKAL</h1>
+      <h2>7 Menu Utama Hasil Tekan Lama Sensor Atas</h2>
+    </div>
+
+    <div class="bar-top">
+      <span>Jam: 14:30 / ...</span>
+      <span>Baterai: 92%</span>
+    </div>
+
+    <div class="menu-tree">
+      <div class="menu-item">
+        <div class="menu-title">1. Pengaturan Mochi</div>
+        <div class="sub">
+          Kecerahan Layar (0–100%) • Layar Mati Otomatis (Off/15s/30s/60s) • Balik Layar 180° (Normal/Flip) •
+          Tampilkan Tegangan (ON/OFF) • WiFi (ON/OFF) • Bluetooth (ON/OFF) • Timeout WiFi (30s/1m/3m/Selalu Nyala) •
+          Auto Masuk Battery saat Dicas (ON/OFF) • Format Jam (24 Jam/12 Jam) • Titik Dua Jam (Berkedip/Diam) •
+          Reset Pengaturan • Info Perangkat (RAM, HP terhubung, status baterai)
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-title">2. Pilih tampilan</div>
+        <div class="sub">
+          Normal • Senang • Marah • Ngantuk • Lirik • Love • Pusing • Mochi Normal • Mochi Senang • Mochi Marah •
+          Mochi Tidur • Battery • Pengaturan • Waspada • Logo • Jam Digital • Meme • Matrix <i>(tanpa Mode Menggambar)</i><br>
+          <b>Paling bawah:</b> Kecepatan mata (Kiri −, Kanan +, Atas OK)
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-title">3. Tampilkan Teks</div>
+        <div class="sub">
+          Pilih slot: Teks 1 – Teks 5 • Sub-menu: Efek Teks (Berjalan, Mengetik, Diam, Berkedip) • Kecepatan Teks • Tekan Atas OK untuk tampil
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-title">4. Animasi gambar</div>
+        <div class="sub">
+          Pilih animasi: Diam • Berkedip • Sapuan • Memantul Zoom in Out • Tampilkan versi: Putih / Hitam • Kecepatan animasi gambar • Tekan Atas OK untuk tampil
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-title">5. Tentang Mochi</div>
+        <div class="sub">
+          Identitas Pembuat (Nama, Kelas, NIS, Sekolah, Sosmed) • Versi: v2.0 • Nama Alat: Keychain Mochi
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-title">6. Barcode</div>
+        <div class="sub">
+          QR Code 2D statis absensi sekolah + identitas siswa
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-title">7. Info Sosial Media</div>
+        <div class="sub">
+          Layar 1: Nama + QR TikTok • Layar 2: Nama + QR Instagram (pindah dengan sensor Kanan/Kiri)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KEYCHAIN MOCHI v2.0</span>
+    <span>POSTER 4 — STRUKTUR MENU LOKAL</span>
+  </div>
+</div>
+
+<div class="poster"><div><div class="header"><span class="badge">POSTER 5 — TENTANG PROYEK</span><h1>LATAR BELAKANG</h1><h2>Alasan, Tujuan, dan Manfaat Keychain Mochi v2.0</h2></div><div class="card"><h3>Latar Belakang</h3><p>Perkembangan teknologi mikrokontroler memungkinkan pembuatan perangkat pintar berukuran kecil dengan biaya terjangkau. Gantungan kunci umumnya hanya berfungsi sebagai hiasan, padahal dapat dikembangkan menjadi perangkat interaktif. Karena itu dibuat Keychain Mochi v2.0 berbasis ESP32-C3 yang menampilkan ekspresi mata, teks, animasi, jam digital, dan QR Code, serta dapat dikendalikan lewat sensor sentuh atau web.</p></div><div class="card"><h3>Rumusan Masalah</h3><ol><li>Bagaimana merancang gantungan kunci pintar berbasis ESP32-C3?</li><li>Bagaimana menampilkan informasi dan animasi pada layar OLED?</li><li>Bagaimana mengendalikan alat lewat sensor sentuh dan remote web?</li></ol></div><div class="card"><h3>Batasan Masalah</h3><ol><li>Mikrokontroler yang digunakan ESP32-C3 Super Mini.</li><li>Tampilan memakai OLED 1.3" 128×64.</li><li>Kontrol memakai 3 sensor TTP223 dan web lokal.</li><li>Internet hanya untuk sinkronisasi jam.</li></ol></div><div class="card"><h3>Tujuan</h3><ol><li>Merancang dan membuat Keychain Mochi v2.0.</li><li>Menampilkan ekspresi, teks, animasi, jam, dan QR Code pada OLED.</li><li>Menyediakan kontrol lewat sensor sentuh dan web.</li></ol></div><div class="card"><h3>Manfaat</h3><ol><li>Menjadi gantungan kunci yang informatif dan menghibur.</li><li>Memudahkan menampilkan identitas dan QR Code.</li><li>Menjadi media belajar elektronika, pemrograman, dan IoT.</li></ol></div></div><div class="footer"><span>KEYCHAIN MOCHI v2.0</span><span>POSTER 5 — LATAR BELAKANG</span></div></div>
+<div class="toolbar">
+  <button onclick="simpan('png')">🖼️ Simpan PNG</button>
+  <button onclick="simpan('jpg')">📷 Simpan JPG</button>
+  <div><label for="ukuran">Ukuran: </label><select id="ukuran"><option value="1080x1350">Instagram Feed 4:5</option><option value="1080x1440">3:4</option><option value="1080x1920">Story / Reels 9:16</option><option value="1191x1684">A4 asli</option></select></div>
+  <p id="status">5 poster akan tersimpan sebagai 5 gambar.</p>
+</div>
+<script>
+function lewat(p){
+  const batas=p.querySelector('.footer').getBoundingClientRect().top-6;
+  const c=p.firstElementChild;
+  return c.scrollWidth>c.clientWidth+1 ||
+    [...c.querySelectorAll('*')].some(e=>e.getBoundingClientRect().bottom>batas);
+}
+function fit(){
+  document.querySelectorAll('.poster').forEach(p=>{
+    let bingkai=p.parentElement;
+    if(!bingkai.classList.contains('bingkai')){
+      bingkai=document.createElement('div');bingkai.className='bingkai';
+      p.before(bingkai);bingkai.appendChild(p);
+    }
+    p.classList.remove('masuk');
+    p.style.transform='none';
+    let fs=22;
+    p.style.setProperty('--fs',fs+'px');
+    while(fs>6&&lewat(p)){fs-=0.2;p.style.setProperty('--fs',fs+'px');}
+    const k=Math.min(1,(document.documentElement.clientWidth-16)/p.offsetWidth);
+    p.style.transform='scale('+k+')';
+    bingkai.style.width=p.offsetWidth*k+'px';
+    bingkai.style.height=p.offsetHeight*k+'px';
+  });
+}
+addEventListener('load',()=>{fit();document.fonts.ready.then(fit);setTimeout(fit,800);setTimeout(fit,2500);});
+document.fonts.addEventListener('loadingdone',fit);
+addEventListener('resize',fit);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+<script>
+function latar(g,W,H){
+  g.fillStyle='#FAF3E0';g.fillRect(0,0,W,H);
+  [[.90,.94,'188,232,252',1,.42],[.04,.68,'24,78,119',.28,.32],[.95,.34,'24,78,119',.38,.34],[.08,.06,'188,232,252',1,.38]]
+  .forEach(([x,y,w,a,stop])=>{
+    const cx=x*W,cy=y*H,r=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))*stop;
+    const grad=g.createRadialGradient(cx,cy,0,cx,cy,r);
+    grad.addColorStop(0,`rgba(${w},${a})`);grad.addColorStop(1,`rgba(${w},0)`);
+    g.fillStyle=grad;g.fillRect(0,0,W,H);
+  });
+}
+async function simpan(tipe){
+  const posters=document.querySelectorAll('.poster'), status=document.getElementById('status');
+  const tombol=document.querySelectorAll('.toolbar button');
+  tombol.forEach(b=>b.disabled=true);
+  try{
+    await document.fonts.ready;
+    fit();
+    for(let i=0;i<posters.length;i++){
+      status.textContent='Menyimpan poster '+(i+1)+' dari '+posters.length+'...';
+      const kanvas=await htmlToImage.toCanvas(posters[i],{
+        pixelRatio:3,
+        width:posters[i].offsetWidth, height:posters[i].offsetHeight,
+        style:{transform:'none',margin:'0',borderRadius:'0',boxShadow:'none',background:'transparent'}
+      });
+      const [W,H]=document.getElementById('ukuran').value.split('x').map(v=>v*2);
+      const hasil=document.createElement('canvas');hasil.width=W;hasil.height=H;
+      const g=hasil.getContext('2d');latar(g,W,H);
+      const skala=Math.min(W/kanvas.width,H/kanvas.height);
+      const lebar=kanvas.width*skala,tinggi=kanvas.height*skala;
+      g.drawImage(kanvas,(W-lebar)/2,(H-tinggi)/2,lebar,tinggi);
+      const a=document.createElement('a');
+      a.download='poster-mochi-'+(i+1)+'.'+tipe;
+      a.href=hasil.toDataURL(tipe==='jpg'?'image/jpeg':'image/png',0.95);
+      document.body.appendChild(a);a.click();a.remove();
+      await new Promise(r=>setTimeout(r,600));
+    }
+    status.textContent='Selesai, cek folder Download.';
+  }catch(e){
+    status.textContent='Gagal menyimpan. Pastikan internet aktif dan buka file di Chrome.';
+  }
+  tombol.forEach(b=>b.disabled=false);
+}
+</script>
+<script>
+const lihat=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  lihat.unobserve(e.target);
+  e.target.classList.add('masuk');
+  setTimeout(()=>e.target.classList.remove('masuk'),1200);
+}),{threshold:.15});
+addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.poster').forEach(p=>lihat.observe(p)),900));
+</script>
+</body>
+</html>
